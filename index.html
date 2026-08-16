@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadrado Movível</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #222;
+        }
+
+        #quadrado {
+            width: 50px;
+            height: 50px;
+            background-color: #00aaff;
+            position: absolute;
+            left: 100px;
+            top: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="quadrado"></div>
+
+    <script>
+        const quadrado = document.getElementById("quadrado");
+
+        let x = 100;
+        let y = 100;
+
+        const velocidade = 10;
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "ArrowUp") {
+                y -= velocidade;
+            }
+
+            if (event.key === "ArrowDown") {
+                y += velocidade;
+            }
+
+            if (event.key === "ArrowLeft") {
+                x -= velocidade;
+            }
+
+            if (event.key === "ArrowRight") {
+                x += velocidade;
+            }
+
+            quadrado.style.left = x + "px";
+            quadrado.style.top = y + "px";
+        });
+    </script>
+
+</body>
+</html>
